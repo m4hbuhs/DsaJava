@@ -34,6 +34,14 @@ public class Implementation {
         if(root==null||(root.left == null && root.right==null) ) return 0;
         return 1+ Math.max(height(root.left),height(root.right));
     }
+    public static int minval(Node root){
+        if(root==null) return Integer.MAX_VALUE;
+        return Math.min(root.val,Math.min(minval(root.left),minval(root.right)));
+    }
+    public static int product(Node root){
+        if( root == null) return 1;
+        return root.val*product(root.left)*product(root.right);
+    }
     public static void main(String[] args) {
         Node root = new Node(1);
         Node a = new Node(2);
@@ -53,5 +61,7 @@ public class Implementation {
         System.out.println(sum(root));
         System.out.println(max(root));
         System.out.println(height(root));
+        System.out.println(minval(root));
+        System.out.println(product(root));
     }
 }
